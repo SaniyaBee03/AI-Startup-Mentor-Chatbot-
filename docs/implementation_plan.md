@@ -8,91 +8,75 @@
 
 # Project Overview
 
-The AI Startup Mentor Chatbot is designed to assist aspiring entrepreneurs during the early stages of developing a startup idea. The implementation focuses on two core AI-powered capabilities:
+The AI Startup Mentor Chatbot is a web-based application designed to assist aspiring entrepreneurs in evaluating startup ideas during the early stages of business planning.
 
-* Business Idea Validation
-* SWOT Analysis
+The first version of the application focuses on two core AI-powered capabilities:
 
-The system accepts a startup idea from the user, processes it through an AI model, and returns structured business insights that help users evaluate and improve their concept.
+- Business Idea Validation
+- SWOT Analysis
+
+The user submits a startup idea through a simple web interface. The backend sends the idea directly to the AI model using a single API endpoint and receives a structured JSON response containing business insights. The application then presents these insights using a single result template.
+
+To keep the first version simple and maintainable, the implementation uses a direct AI request without conversational workflows or retrieval mechanisms. Features such as chat history, analytics, and other advanced capabilities are planned for future versions.
 
 ---
 
 # Development Strategy
 
-The project will be implemented in four incremental phases.
+The project will be implemented in three incremental phases.
 
 ## Phase 1 – Project Setup
 
-**Objective**
+### Objective
 
 Create the project structure and configure the development environment.
 
-**Tasks**
+### Tasks
 
-* Initialize Git repository.
-* Create frontend and backend folders.
-* Configure Python virtual environment.
-* Install Flask and required dependencies.
-* Configure AI API credentials.
-
----
-
-## Phase 2 – User Interface Development
-
-**Objective**
-
-Build a simple and responsive interface for user interaction.
-
-**Tasks**
-
-* Design startup idea input form.
-* Create chatbot-style conversation area.
-* Display AI-generated responses.
-* Validate user input before submission.
+- Initialize the Git repository.
+- Create frontend and backend folders.
+- Configure the Python virtual environment.
+- Install Flask and required dependencies.
+- Configure AI API credentials.
+- Define the structured JSON response format.
 
 ---
 
-## Phase 3 – AI Processing
+## Phase 2 – User Interface and AI Integration
 
-**Objective**
+### Objective
 
-Implement the business analysis logic.
+Develop the user interface and integrate it with the AI model through a single backend endpoint.
 
-### Business Idea Validation
+### Tasks
 
-The chatbot will:
-
-* Evaluate whether the startup idea is practical.
-* Identify key strengths.
-* Suggest possible improvements.
-* Generate an overall feasibility assessment.
-
-### SWOT Analysis
-
-The chatbot will generate:
-
-* Strengths
-* Weaknesses
-* Opportunities
-* Threats
-
-The response will be formatted into separate sections for better readability.
+- Design a simple startup idea submission form.
+- Validate user input before submission.
+- Create a single Flask API endpoint (`POST /analyze`).
+- Send the startup idea directly to the AI model.
+- Receive a structured JSON response containing:
+  - Business Idea Validation
+  - SWOT Analysis
+- Display the AI response using a single result template.
+- Handle invalid or empty inputs gracefully.
 
 ---
 
-## Phase 4 – Integration and Testing
+## Phase 3 – Testing and Deployment Preparation
 
-**Objective**
+### Objective
 
-Combine all modules into a complete working application.
+Verify that the complete application functions correctly and prepare it for deployment.
 
-**Tasks**
+### Tasks
 
-* Connect frontend with backend APIs.
-* Test AI response generation.
-* Handle invalid or empty inputs.
-* Verify response formatting.
-* Perform final bug fixes.
+- Test frontend and backend communication.
+- Verify Business Idea Validation results.
+- Verify SWOT Analysis generation.
+- Test the application using startup ideas from different domains.
+- Validate structured JSON responses.
+- Ensure consistent formatting of the result template.
+- Perform final bug fixes and code cleanup.
 
 ---
 
@@ -102,66 +86,74 @@ Combine all modules into a complete working application.
 User enters startup idea
           │
           ▼
-Frontend sends request
+Frontend validates input
           │
           ▼
-Flask Backend receives input
+POST /analyze
+          │
+          ▼
+Flask Backend
           │
           ▼
 Prompt sent to AI Model
           │
           ▼
-AI analyzes startup idea
+AI generates structured JSON response
           │
           ▼
-Generate:
-• Business Validation
+Backend processes response
+          │
+          ▼
+Display:
+• Business Idea Validation
 • SWOT Analysis
-          │
-          ▼
-Results displayed on the webpage
 ```
 
 ---
 
 # Planned Components
 
-| Component          | Purpose                                              |
-| ------------------ | ---------------------------------------------------- |
-| User Interface     | Collect startup ideas and display AI feedback        |
-| Flask Backend      | Process requests and communicate with the AI model   |
-| AI Processing      | Analyze startup ideas and generate business insights |
-| Response Formatter | Organize AI output into readable sections            |
+| Component | Purpose |
+|-----------|---------|
+| User Interface | Collect startup ideas and display AI-generated business insights |
+| Flask Backend | Receive requests and communicate with the AI model through a single endpoint |
+| AI Processing | Analyze startup ideas and generate Business Idea Validation and SWOT Analysis |
+| Result Template | Present AI-generated results in a consistent and readable format |
 
 ---
 
 # Validation Strategy
 
-The completed system will be evaluated using different startup ideas from various domains.
+The completed application will be evaluated using startup ideas from different industries.
 
 The testing process will verify:
 
-* Accurate business idea evaluation.
-* Meaningful SWOT analysis.
-* Proper communication between frontend and backend.
-* Correct handling of invalid inputs.
-* Stable AI response generation.
+- Accurate business idea evaluation.
+- Meaningful SWOT analysis.
+- Proper communication between frontend and backend.
+- Correct handling of invalid or empty inputs.
+- Consistent structured JSON responses.
+- Stable AI-generated output.
+- Correct rendering of the result template.
 
 ---
 
 # Future Scope
 
-Future versions of the chatbot may include:
+Future versions of the application may include:
 
-* Business Model Canvas generation.
-* Marketing strategy recommendations.
-* Investor pitch generation.
-* Competitor analysis.
-* Chat history management.
-* PDF report generation.
+- Business Model Canvas generation.
+- Marketing strategy recommendations.
+- Investor pitch generation.
+- Competitor analysis.
+- Conversational chatbot interface.
+- Chat history management.
+- Analytics dashboard.
+- PDF report generation.
+- Integration with additional AI models.
 
 ---
 
 # Final Deliverable
 
-The final project will be a web-based AI Startup Mentor Chatbot capable of analyzing startup ideas, providing feasibility feedback, and generating a structured SWOT analysis through an interactive chatbot interface.
+The final deliverable will be a web-based AI Startup Mentor Chatbot that allows users to submit a startup idea through a simple interface and receive AI-generated Business Idea Validation and SWOT Analysis. The application will use a single backend endpoint and display the results using one structured result template.

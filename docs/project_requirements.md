@@ -11,47 +11,21 @@
 The system shall provide the following functionalities:
 
 ## 1. Startup Idea Submission
+The user shall enter a startup idea through a text input.
 
-The chatbot shall allow users to:
+## 2. AI-Based Idea Analysis
+The chatbot shall analyze the submitted idea using the Gemini API.
 
-- Enter a startup idea.
-- Submit the idea for AI analysis.
-- Validate that the input is not empty.
+The analysis shall include:
+- Feasibility
+- SWOT Analysis
+- Suggestions for improvement
 
----
+## 3. Result Display
+The system shall display the generated analysis in a single result card.
 
-## 2. Business Idea Validation
-
-The chatbot shall:
-
-- Analyze the submitted startup idea.
-- Evaluate its feasibility.
-- Identify its strengths.
-- Suggest possible improvements.
-- Generate overall feedback.
-
----
-
-## 3. SWOT Analysis
-
-The chatbot shall generate:
-
-- Strengths
-- Weaknesses
-- Opportunities
-- Threats
-
-for the submitted startup idea.
-
----
-
-## 4. AI Processing
-
-The system shall:
-
-- Send user input to the LLM API.
-- Receive AI-generated responses.
-- Display the generated results to the user.
+## 4. Regenerate Analysis
+The user may submit another idea to receive a new analysis.
 
 ---
 
